@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> IloveKeso.com </title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="login-screen">
+        <div class="glass-card">
+            <p>შეიყვანე ჩვენი თარიღი</p>
+            <input type="text" id="passcode-input" placeholder="დდ.თთ.წწ" autocomplete="off">
+            <button class="submit-btn" onclick="checkPasscode()">შესვლა</button>
+            <p id="error-msg"></p>
+        </div>
+    </div>
+
+    <div id="main-screen">
+        <header>
+            <nav>
+                <button class="nav-btn active" onclick="switchTab('letter', this)">Letter ♥️</button>
+                <button class="nav-btn" onclick="switchTab('music', this)">Music 🎶</button>
+                <button class="nav-btn" onclick="switchTab('crossword', this)">Crossword 🧩</button>
+            </nav>
+        </header>
+
+        <div id="letter" class="tab-content active-tab">
+            <div class="glass-card letter-card">
+                <div class="card-heart"> ♥️ მ ი ყ ვ ა რ ხ ა რ ♥️ </div>
+                <div class="typewriter" id="text-container"></div>
+            </div>
+        </div>
+
+        <div id="music" class="tab-content">
+            <div class="heart-main" style="margin-top: 0; font-size: 55px;">❤️</div>
+            <button class="music-btn" id="start-btn" onclick="toggleMusic()" style="margin-bottom: 20px; margin-top: 15px;">🎵 ჩართე მუსიკა</button>
+            <audio id="bg-music" src="Bill Withers - Ain't No Sunshine (Official Audio).mp3" loop></audio>
+
+            <div class="glass-card lyrics-container" id="lyrics-box">
+                <div id="lyrics-content">
+                    <p class="lyric-line">Ain't no sunshine when she's gone</p>
+                    <p class="lyric-line">It's not warm when she's away</p>
+                    <p class="lyric-line">Ain't no sunshine when she's gone</p>
+                    <p class="lyric-line">And she's always gone too long</p>
+                    <p class="lyric-line">Anytime she goes away</p>
+                    <br>
+                    <p class="lyric-line">Wonder this time where she's gone</p>
+                    <p class="lyric-line">Wonder if she's gone to stay</p>
+                    <p class="lyric-line">Ain't no sunshine when she's gone</p>
+                    <p class="lyric-line">And this house just ain't no home</p>
+                    <p class="lyric-line">Anytime she goes away</p>
+                    <br>
+                    <p class="lyric-line">And I know, I know, I know, I know...</p>
+                    <p class="lyric-line">I know, I know, I know, I know, I know...</p>
+                    <p class="lyric-line">Hey, I oughta leave young thing alone</p>
+                    <p class="lyric-line">But ain't no sunshine when she's gone</p>
+                    <br>
+                    <p class="lyric-line">Ain't no sunshine when she's gone</p>
+                    <p class="lyric-line">Only darkness every day</p>
+                    <p class="lyric-line">Ain't no sunshine when she's gone</p>
+                    <p class="lyric-line">And this house just ain't no home</p>
+                    <p class="lyric-line">Anytime she goes away...</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="crossword" class="tab-content">
+            <div class="glass-card crossword-container">
+                <h2 style="text-align: center; margin-bottom: 25px;">კროსვორდის დროა 😁</h2>
+                <div class="crossword-row">
+                    <p class="question">1. სიტყვა რომელზეც პირველად დამცინე?</p>
+                    <div class="word-cells" data-word="ქუნქლა"></div>
+                </div>
+                <div class="crossword-row">
+                    <p class="question">2. წელი როცა ჩვენი ქორწილი იქნება</p>
+                    <div class="word-cells" data-word="2028"></div>
+                </div>
+                <div class="crossword-row">
+                    <p class="question">3. ფრინველი 😭</p>
+                    <div class="word-cells" data-word="წიწილა"></div>
+                </div>
+                <div class="crossword-row">
+                    <p class="question">4. თვე როცა გამიცანი</p>
+                    <div class="word-cells" data-word="აპრილი"></div>
+                </div>
+                <div class="crossword-row">
+                    <p class="question">5. ადამიანი ვისი ღიმილიც ყველაზე მეტად მიყვარს</p>
+                    <div class="word-cells" data-word="კესო"></div>
+                </div>
+                <div class="crossword-row">
+                    <p class="question">6. რასაც შენგან სულ ვგრძნობ</p>
+                    <div class="word-cells" data-word="სიყვარული"></div>
+                </div>
+                <div class="crossword-row" style="border: none;">
+                    <p class="question">7. ერთი რამ რაც სულ უნდა გაგრძელდეს</p>
+                    <div class="word-cells" data-word="ჩვენ"></div>
+                </div>
+            </div>
+
+            <button class="submit-btn" style="margin-top: 20px; padding: 12px 40px;" onclick="checkCrossword()">დასრულება</button>
+            <div id="result-container">
+                <p id="score-text"></p>
+                <h3 id="congrats-text"></h3>
+            </div>
+        </div>
+
+    </div>
+
+    <div id="hearts-container"></div>
+    <script src="script.js"></script>
+</body>
+</html>
